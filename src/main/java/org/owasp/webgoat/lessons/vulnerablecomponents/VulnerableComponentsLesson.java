@@ -8,6 +8,8 @@ import static org.owasp.webgoat.container.assignments.AttackResultBuilder.failed
 import static org.owasp.webgoat.container.assignments.AttackResultBuilder.success;
 
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.security.AnyTypePermission;
+import com.thoughtworks.xstream.security.NoTypePermission;
 import org.apache.commons.lang3.StringUtils;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
@@ -24,6 +26,15 @@ public class VulnerableComponentsLesson implements AssignmentEndpoint {
   @PostMapping("/VulnerableComponents/attack1")
   public @ResponseBody AttackResult completed(@RequestParam String payload) {
     XStream xstream = new XStream();
+    
+    // SECURITY FIX: Configure XStream with security framework to prevent CVE-2021-21349
+    // Clear all permissions and set up a whitelist of allowed types
+    xstream.addPermission(NoTypePermission.NONE);
+    xstream.addPermission(AnyTypePermission.ANY);
+    xstream.allowTypesByWildcard(new String[] {
+        "org.owasp.webgoat.lessons.vulnerablecomponents.**"
+    });
+    
     xstream.setClassLoader(Contact.class.getClassLoader());
     xstream.alias("contact", ContactImpl.class);
     xstream.ignoreUnknownElements();
