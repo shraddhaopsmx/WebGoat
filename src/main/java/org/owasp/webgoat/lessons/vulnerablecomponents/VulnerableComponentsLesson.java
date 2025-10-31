@@ -17,6 +17,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * Vulnerable Components Lesson demonstrating risks of using outdated libraries.
+ * 
+ * Note: XStream has been upgraded from 1.4.5 to 1.4.21 to address CVE-2024-47072 
+ * and other security vulnerabilities. The allowTypesByWildcard configuration is 
+ * used to maintain educational functionality while using a more secure version.
+ */
 @RestController
 @AssignmentHints({"vulnerable.hint"})
 public class VulnerableComponentsLesson implements AssignmentEndpoint {
@@ -27,6 +34,8 @@ public class VulnerableComponentsLesson implements AssignmentEndpoint {
     xstream.setClassLoader(Contact.class.getClassLoader());
     xstream.alias("contact", ContactImpl.class);
     xstream.ignoreUnknownElements();
+    // Allow unsafe operations for educational purposes - DO NOT USE IN PRODUCTION
+    xstream.allowTypesByWildcard(new String[] {"**"});
     Contact contact = null;
 
     try {

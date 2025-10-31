@@ -34,6 +34,8 @@ public class VulnerableComponentsLessonTest {
     xstream.setClassLoader(Contact.class.getClassLoader());
     xstream.alias("contact", ContactImpl.class);
     xstream.ignoreUnknownElements();
+    // Allow unsafe operations for educational purposes - DO NOT USE IN PRODUCTION
+    xstream.allowTypesByWildcard(new String[] {"**"});
     assertThat(xstream.fromXML(contact)).isNotNull();
   }
 
@@ -44,6 +46,8 @@ public class VulnerableComponentsLessonTest {
     xstream.setClassLoader(Contact.class.getClassLoader());
     xstream.alias("contact", ContactImpl.class);
     xstream.ignoreUnknownElements();
+    // Allow unsafe operations for educational purposes - DO NOT USE IN PRODUCTION
+    xstream.allowTypesByWildcard(new String[] {"**"});
     Exception e =
         assertThrows(
             RuntimeException.class,
@@ -57,6 +61,8 @@ public class VulnerableComponentsLessonTest {
     xstream.setClassLoader(Contact.class.getClassLoader());
     xstream.alias("contact", ContactImpl.class);
     xstream.ignoreUnknownElements();
+    // Allow unsafe operations for educational purposes - DO NOT USE IN PRODUCTION
+    xstream.allowTypesByWildcard(new String[] {"**"});
     Exception e =
         assertThrows(
             StreamException.class, () -> ((Contact) xstream.fromXML("bullssjfs")).getFirstName());
