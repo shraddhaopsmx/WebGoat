@@ -569,14 +569,8 @@ var Range = require("../../range").Range;
 var BaseFoldMode = require("./fold_mode").FoldMode;
 
 var FoldMode = exports.FoldMode = function(commentRegex) {
-    if (commentRegex) {
-        this.foldingStartMarker = new RegExp(
-            this.foldingStartMarker.source.replace(/\|[^|]*?$/, "|" + commentRegex.start)
-        );
-        this.foldingStopMarker = new RegExp(
-            this.foldingStopMarker.source.replace(/\|[^|]*?$/, "|" + commentRegex.end)
-        );
-    }
+    // Use hardcoded regexes to prevent ReDoS attacks
+    // commentRegex parameter is ignored to ensure security
 };
 oop.inherits(FoldMode, BaseFoldMode);
 
