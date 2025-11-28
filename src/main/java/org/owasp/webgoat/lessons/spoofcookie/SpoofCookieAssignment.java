@@ -57,6 +57,8 @@ public class SpoofCookieAssignment implements AssignmentEndpoint {
   public void cleanup(HttpServletResponse response) {
     Cookie cookie = new Cookie(COOKIE_NAME, "");
     cookie.setMaxAge(0);
+    // Set HttpOnly flag to prevent client-side script access and mitigate XSS attacks
+    cookie.setHttpOnly(true);
     response.addCookie(cookie);
   }
 
@@ -74,6 +76,8 @@ public class SpoofCookieAssignment implements AssignmentEndpoint {
       Cookie newCookie = new Cookie(COOKIE_NAME, newCookieValue);
       newCookie.setPath("/WebGoat");
       newCookie.setSecure(true);
+      // Set HttpOnly flag to prevent client-side script access and mitigate XSS attacks
+      newCookie.setHttpOnly(true);
       response.addCookie(newCookie);
       return informationMessage(this)
           .feedback("spoofcookie.login")
