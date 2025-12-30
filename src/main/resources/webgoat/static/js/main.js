@@ -16,7 +16,7 @@ js/main.js << main file for require.js
  * paths refers to the JavaScript Libraries that we want to use. A name and relative path is used. Extension .js is not required.
  *
  * jquery is a library that can easily access all objects on the HTML page.
- * jquery-ui is an UI extension on jquery and adds stuff like dialog boxes.
+ * jquery-ui is an UI extension on jquery and adds stuff like dialog boxes. Updated to v1.13.2 to fix CVE-2022-31160.
  * underscore contains a library of helper methods.
  * backbone contains models, events, key value bindings. Depends on jQuery and underscore
  * polyglot is a tiny i18n helper library
