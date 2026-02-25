@@ -27,6 +27,8 @@ public class VulnerableComponentsLesson implements AssignmentEndpoint {
     xstream.setClassLoader(Contact.class.getClassLoader());
     xstream.alias("contact", ContactImpl.class);
     xstream.ignoreUnknownElements();
+    // Allow Contact and ContactImpl classes for lesson functionality with XStream 1.4.18+
+    xstream.allowTypes(new Class[] {Contact.class, ContactImpl.class});
     Contact contact = null;
 
     try {
