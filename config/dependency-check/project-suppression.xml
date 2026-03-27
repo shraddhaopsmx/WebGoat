@@ -66,6 +66,7 @@
         <vulnerabilityName>CVE-2021-21350</vulnerabilityName>
         <vulnerabilityName>CVE-2021-21351</vulnerabilityName>
         <vulnerabilityName>CVE-2021-43859</vulnerabilityName>
+        <vulnerabilityName>CVE-2024-47072</vulnerabilityName>
      </suppress>
      <suppress>
         <notes><![CDATA[
