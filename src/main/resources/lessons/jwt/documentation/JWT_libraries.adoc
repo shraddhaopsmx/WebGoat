@@ -53,7 +53,7 @@ removing the signature completely (leaving the last `.`)
 
 [source]
 ----
-var token = "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.";
+var token = "<JWT_TOKEN_WITH_NONE_ALG_AND_NO_SIGNATURE>";
 
 Jwts.parser().setSigningKey("test").parseClaimsJws(token);
 ----
